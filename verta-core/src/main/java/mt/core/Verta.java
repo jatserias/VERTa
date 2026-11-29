@@ -109,6 +109,8 @@ public class Verta {
 
     public void load(String language, String configFilename, BufferedReader config) {
         String buff;
+        // shared by all groups, only loaded if a metric actually queries it
+        IWordNet wn = WordNetFactory.getLazyWordNet(language);
         try {
 
             // read weights
@@ -130,7 +132,6 @@ public class Verta {
 
                         // int id
                         String name = line[2];
-                        IWordNet wn = WordNetFactory.getWordNet(language);
                         if (classname.compareTo("mt.WordMetric") == 0) {
                             // add wordmetric group
                             wms.add(new WordMetric(name, config, groupWeight, configFilename, getCounters(), wn));

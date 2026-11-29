@@ -26,6 +26,13 @@ public class WordNetFactory {
         return getWordNet(language, getDefaultPath());
     }
 
+    /**
+     * wordnet that is only loaded on first lookup (see LazyWordNet)
+     */
+    public static IWordNet getLazyWordNet(String language) {
+        return new LazyWordNet(language, getDefaultPath());
+    }
+
     public static IWordNet getWordNet(String language, String path) {
         return (language.compareToIgnoreCase("EN") == 0) ? new WordNetEnImpl() : new WordNetSpImpl(language, path);
     }

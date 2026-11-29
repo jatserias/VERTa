@@ -225,7 +225,6 @@
                 <configuration>
                     <argLine>@{argLine} -Xmx2G</argLine>
                     <forkCount>0</forkCount>
-                    <testFailureIgnore>true</testFailureIgnore>
                 </configuration>
             </plugin>
 
