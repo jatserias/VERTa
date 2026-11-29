@@ -14,7 +14,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.util.List;
-import java.util.Vector;
+import java.util.ArrayList;
 
 /**
  * compare to sentences by the overlapping of the triplets generated
@@ -79,7 +79,7 @@ public class SentenceSimilarityTripleOverlapping extends SentenceSimilarityBase 
      * @return a list of triples
      */
     static List<Triples> tripleGenerator(final Sentence sentence, String head_column, String label_column) {
-        List<Triples> res = new Vector<>();
+        List<Triples> res = new ArrayList<>();
         for (Word w : sentence) {
             Triples t = SentenceSimilarityTripleOverlapping.MakeTriple(sentence, w, head_column, label_column);
 

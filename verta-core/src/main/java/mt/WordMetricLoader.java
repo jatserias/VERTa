@@ -2,13 +2,13 @@ package mt;
 
 import java.io.BufferedReader;
 import java.lang.reflect.Constructor;
-import java.lang.reflect.Method;
 
 import lombok.extern.slf4j.Slf4j;
 import mt.core.FeatureMetric;
 import mt.core.IFeaturesWordSimilarity;
 import mt.core.WeightedWordMetric;
 import verta.wn.IWordNet;
+import verta.wn.IWordNetAware;
 
 @Slf4j
 public class WordMetricLoader {
@@ -34,16 +34,9 @@ public class WordMetricLoader {
 			}
 			log.debug("{}: using constructor with {} args", className, ct.getParameterTypes().length);
     		sm = (IFeaturesWordSimilarity) ct.newInstance(argList);
-    		try {
-    			@SuppressWarnings("rawtypes")
-    			Class[] paramTypes = new Class[1];
-    			paramTypes[0] = IWordNet.class;
-    			Method method = sm.getClass().getMethod("Wn", paramTypes);
-    			WordMetricLoader.log.info(className + " uses WN:" + wn);
-    			method.invoke(sm, new Object[] { wn });
-    			WordMetricLoader.log.info("Metric setup!");
-    		} catch (java.lang.NoSuchMethodException v) {
-    			// No wn set up method
+    		if (sm instanceof IWordNetAware wnAware) {
+    			wnAware.setWn(wn);
+    			log.debug(className + " uses WN:" + wn);
     		}
     
     		sm.setWeight(weight);

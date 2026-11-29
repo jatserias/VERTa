@@ -11,6 +11,7 @@ import mt.WordMetric;
 import mt.nlp.Sentence;
 import mt.nlp.Word;
 import verta.wn.IWordNet;
+import verta.wn.IWordNetAware;
 import verta.wn.WordNetFactory;
 import verta.xml.AlignmentImplXMlDumper;
 import verta.xml.VertaXMLDumper;
@@ -18,8 +19,8 @@ import verta.xml.VertaXMLDumper;
 import java.io.BufferedReader;
 import java.io.FileNotFoundException;
 import java.io.PrintStream;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Vector;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
@@ -46,18 +47,22 @@ public class Verta {
     @JsonIgnore
     private MetricActivationCounter counters;
 
+    /// Word alignment strategy (null means AlignmentBuilderBestMatch)
+    @JsonIgnore
+    private AlignmentBuilder alignmentBuilder;
+
     public Verta(String language, String configFilename) throws FileNotFoundException {
         setTracer(new VertaXMLDumper());
-        wms = new Vector<>();
-        sm = new Vector<>();
+        wms = new ArrayList<>();
+        sm = new ArrayList<>();
         setCounters(new MetricActivationCounter());
         load(language, configFilename);
     }
 
     public Verta(String language, String configFilename, BufferedReader buffer) {
         setTracer(new VertaXMLDumper());
-        wms = new Vector<>();
-        sm = new Vector<>();
+        wms = new ArrayList<>();
+        sm = new ArrayList<>();
         setCounters(new MetricActivationCounter());
         load(language, configFilename, buffer);
     }
@@ -173,15 +178,13 @@ public class Verta {
          * the sentences is build
          */
         int nsim = 0;
+        AlignmentBuilder builder = alignmentBuilder != null ? alignmentBuilder : new AlignmentBuilderBestMatch();
         for (WordMetric iwm : wms) {
             // Return also dist matrix (internally uses align)
-
-            AlignmentBuilder builder = new AlignmentBuilderBestMatch();
 
             // calculate all distances
             DistanceMatrix dist = create_word_distance_matrix(iwm, proposedSentence, referenceSentence);
             AlignmentImplSingle align = new AlignmentImplSingle(proposedSentence.size(), referenceSentence.size());
-            // TODO configure alignment strategy
             builder.build(align, dist);
             double prec = calculate_similarity_for_alignment(dist, align, proposedSentence,
                     this.filterPuntuation);
@@ -266,14 +269,17 @@ public class Verta {
 		for(WordMetric kk : getWms()) {
             for(WeightedWordMetric mkk : kk.getFeatureMetrics().values()) {
               for(FeatureMetric mmkk : mkk) {
-                 try { 
-                 mmkk.getSimilarityFunction().getClass().getMethod("setWn", IWordNet.class).invoke(mmkk.getSimilarityFunction(), wordnet);
-                 } catch(Exception e) {
-                  log.debug("{} has no WordNet to set: {}", mmkk.getSimilarityFunction().getClass().getName(), e.toString());
+                 if (mmkk.getSimilarityFunction() instanceof IWordNetAware wnAware) {
+                     wnAware.setWn(wordnet);
                  }
              }
          }
     }
+        for (WeightedSentenceMetric wsm : getSm()) {
+            if (wsm.getMetric() instanceof IWordNetAware wnAware) {
+                wnAware.setWn(wordnet);
+            }
+        }
 }
 
 public void compile(String language) {

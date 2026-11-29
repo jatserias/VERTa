@@ -2,7 +2,8 @@ package mt.core;
 
 import java.io.PrintStream;
 import java.text.NumberFormat;
-import java.util.Vector;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
@@ -16,11 +17,11 @@ public class MetricResult {
 
     private double precision;
     private double recall;
-    private Vector<Double> moduleWeigths;
+    private List<Double> moduleWeigths;
     private double totalWeighs;
-    private Vector<Double> modulePresion;
-    private Vector<Double> moduleRecall;
-    private Vector<String> moduleName;
+    private List<Double> modulePresion;
+    private List<Double> moduleRecall;
+    private List<String> moduleName;
 
     public MetricResult() {
         init(0, 0);
@@ -34,10 +35,10 @@ public class MetricResult {
         totalWeighs = 0;
         this.precision = prec;
         this.recall = rec;
-        moduleWeigths = new Vector<>();
-        modulePresion = new Vector<>();
-        moduleRecall = new Vector<>();
-        moduleName = new Vector<>();
+        moduleWeigths = new ArrayList<>();
+        modulePresion = new ArrayList<>();
+        moduleRecall = new ArrayList<>();
+        moduleName = new ArrayList<>();
     }
 
     @JsonIgnore

@@ -2,7 +2,7 @@ package verta.xml;
 
 import java.io.PrintStream;
 import java.util.Arrays;
-import java.util.Vector;
+import java.util.List;
 
 import mt.WordMetric;
 import mt.core.FeatureMetric;
@@ -14,7 +14,7 @@ public class WordMetricXMLDumper {
 	
 		trace.println("<fms weightsum=\"" + wm.getWeight() + "\">");
 		for (String key : wm.featureMetrics.keySet()) {
-			Vector<FeatureMetric> x = wm.featureMetrics.get(key);
+			List<FeatureMetric> x = wm.featureMetrics.get(key);
 			trace.println("<group>");
 			for (FeatureMetric fm : x) {
 				fm.dump(trace);
