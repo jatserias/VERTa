@@ -65,28 +65,28 @@ public class SimilarityHypernymWn extends WnBaseSimilarity {
 			ISynset[] referenceSynsets = wn.getSynsets(featureReference, pos);
 			ISynset[] proposedSynsets = wn.getSynsets(featureProposed, pos);
 
-			log.warn("references");
+			log.debug("references");
 			for(ISynset synset: referenceSynsets)
-				log.warn(synset.toString());
+				log.debug(synset.toString());
 			
-			log.warn("proposed");
+			log.debug("proposed");
 			for(ISynset synset: proposedSynsets)
-				log.warn(synset.toString());
+				log.debug(synset.toString());
 
 			Stack<ISynset> pending = new Stack<ISynset>();
 			// @TODO To use MFS proposedSynsets[0].getTagCount("word form");
 
 			for (ISynset s : proposedSynsets) pending.add(s);
 			
-			log.warn("pending");
+			log.debug("pending");
 			for(ISynset synset: pending)
-				log.warn(synset.toString());
+				log.debug(synset.toString());
 
 			while (!found && !pending.isEmpty()) {
-				log.warn("loop");
+				log.debug("loop");
 				ISynset n = pending.pop();
 				ISynset hypos[] = n.getHypernyms();
-				log.warn(String.format("hyper %d",hypos.length));
+				log.debug(String.format("hyper %d",hypos.length));
 				found = searchLists(referenceSynsets, hypos);
 				if (multilevel)
 					for (ISynset s : hypos)
@@ -107,7 +107,7 @@ public class SimilarityHypernymWn extends WnBaseSimilarity {
 		while (!found && i < hypos.length) {
 			int j = 0;
 			while (!found && j < referenceSynsets.length) {
-				log.warn(String.format("comparing %s with %s", hypos[i].toString(), referenceSynsets[j].toString()));
+				log.debug(String.format("comparing %s with %s", hypos[i].toString(), referenceSynsets[j].toString()));
 				found = (hypos[i].equals(referenceSynsets[j]));
 				++j;
 			}

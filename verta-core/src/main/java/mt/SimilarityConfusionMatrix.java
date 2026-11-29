@@ -67,11 +67,11 @@ public class SimilarityConfusionMatrix extends BaseSimilarity {
 			Double res = confusionMatrix
 					.get(proposedWord.getFeature(featureName) + JOIN_STRING + referenceWord.getFeature(featureName));
 			if (res == null) {
-				System.err.println("NOT found:" + proposedWord.getFeature(featureName) + JOIN_STRING
+				log.debug("NOT found:" + proposedWord.getFeature(featureName) + JOIN_STRING
 						+ referenceWord.getFeature(featureName));
 				w += defaultValue;
 			} else {
-				System.err.println("Found:" + proposedWord.getFeature(featureName) + JOIN_STRING
+				log.debug("Found:" + proposedWord.getFeature(featureName) + JOIN_STRING
 						+ referenceWord.getFeature(featureName) + " -> " + res);
 				w += res / maxWeight;
 			}

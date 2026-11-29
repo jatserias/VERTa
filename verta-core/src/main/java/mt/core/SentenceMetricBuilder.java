@@ -45,7 +45,7 @@ public class SentenceMetricBuilder {
                 method.invoke(sm, wn);
                 log.info("Wn setup for metric " + className);
             } catch (Throwable throwable) {
-                log.warn("The " + className + " may not need wordnet setup:" + throwable.getLocalizedMessage());
+                log.debug("The " + className + " may not need wordnet setup:" + throwable.getLocalizedMessage());
             }
         } catch (Exception e) {
             throw new RuntimeException("Error trying to load SentenceMetric>" + className + "<", e);

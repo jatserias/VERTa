@@ -1,6 +1,7 @@
 package mt;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.BufferedReader;
 import java.io.StringReader;
@@ -27,7 +28,7 @@ import verta.wn.IWordNet;
 public class WordMetricTest {
 
 	@Test
-	public void testDeserialization() {
+	public void testDeserialization() throws JsonProcessingException {
 	   YAMLFactory f = new YAMLFactory();
 	   f.disable(YAMLGenerator.Feature.USE_NATIVE_TYPE_ID);
 	   final ObjectMapper mapper = new ObjectMapper(f);
@@ -38,13 +39,8 @@ public class WordMetricTest {
 , 1.0, "config filename", counters,  wordnetI);
 	   String jsonDataString;
 	   
-	try {
-		jsonDataString = mapper.writeValueAsString(serializedEx);
-		System.err.println(jsonDataString);
-	} catch (JsonProcessingException e) {
-		// TODO Auto-generated catch block
-		e.printStackTrace();
-	}
+	jsonDataString = mapper.writeValueAsString(serializedEx);
+	assertTrue(jsonDataString.contains("SimilarityEqual"));
 	}
 
 	private static Stream<Arguments> generator() {
