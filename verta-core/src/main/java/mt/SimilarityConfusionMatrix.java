@@ -2,6 +2,8 @@ package mt;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.util.HashMap;
 
 import lombok.extern.slf4j.Slf4j;
@@ -32,17 +34,13 @@ public class SimilarityConfusionMatrix extends BaseSimilarity {
 						maxWeight = rWeight;
 
 					confusionMatrix.put(fields[0] + JOIN_STRING + fields[1], rWeight);
-				} catch (Exception e) {
-					log.error("Error reading weight on confusionMatrix file:" + filename+" AT LINE:" + buff, e);
-					System.exit(-1);
+				} catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
+					throw new IllegalArgumentException("Error reading weight on confusionMatrix file:" + filename + " AT LINE:" + buff, e);
 				}
 
 			}
-		} catch (Exception e) {
-			System.err.println("Error opening file:" + filename);
-
-			e.printStackTrace();
-			System.exit(-1);
+		} catch (IOException e) {
+			throw new UncheckedIOException("Error opening file:" + filename, e);
 		}
 	}
 
