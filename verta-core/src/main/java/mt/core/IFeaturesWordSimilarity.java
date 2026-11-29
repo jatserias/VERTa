@@ -1,5 +1,6 @@
 package mt.core;
 
+import mt.SimilarityConfusionMatrix;
 import mt.SimilarityEqual;
 import mt.SimilarityHypernymWn;
 import mt.SimilarityHypernymWnMFS;
@@ -10,9 +11,13 @@ import mt.SimilarityHyponymWnMFS;
 import mt.SimilarityHyponymWnPos;
 import mt.SimilarityHyponymWnPosMFS;
 import mt.SimilarityLemma;
+import mt.SimilarityPerfect;
+import mt.SimilarityScores;
+import mt.SimilaritySubstring;
 import mt.SimilaritySynonymDicc;
 import mt.SimilaritySynonymWn;
 import mt.SimilaritySynonymWnPos;
+import mt.SimilarityUnsimilar;
 import mt.nlp.Word;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonSubTypes.Type;
@@ -43,7 +48,12 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @Type(value = SimilarityLemma.class, name = "SimilarityLemma"),
   @Type(value = SimilaritySynonymWn.class, name = "SimilaritySynonymWn"),
   @Type(value = SimilaritySynonymWnPos.class, name = "SimilaritySynonymWnPos"),
-  @Type(value = SimilaritySynonymDicc.class, name = "SimilaritySynonymDicc")
+  @Type(value = SimilaritySynonymDicc.class, name = "SimilaritySynonymDicc"),
+  @Type(value = SimilarityConfusionMatrix.class, name = "SimilarityConfusionMatrix"),
+  @Type(value = SimilarityPerfect.class, name = "SimilarityPerfect"),
+  @Type(value = SimilarityScores.class, name = "SimilarityScores"),
+  @Type(value = SimilaritySubstring.class, name = "SimilaritySubstring"),
+  @Type(value = SimilarityUnsimilar.class, name = "SimilarityUnsimilar")
 })
 public interface IFeaturesWordSimilarity {
     /// max value for a similarity function

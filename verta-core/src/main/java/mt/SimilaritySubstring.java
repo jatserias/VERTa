@@ -1,8 +1,11 @@
 package mt;
 
+import lombok.NoArgsConstructor;
+
 import mt.core.BaseSimilarity;
 import mt.nlp.Word;
 
+@NoArgsConstructor
 public class SimilaritySubstring extends BaseSimilarity {
 	public int nchars = 1;
 

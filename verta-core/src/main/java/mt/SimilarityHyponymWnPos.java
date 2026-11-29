@@ -1,10 +1,13 @@
 package mt;
 
+import lombok.NoArgsConstructor;
+
 import edu.smu.tspell.wordnet.SynsetType;
 import mt.core.IFeaturesWordSimilarity;
 import mt.nlp.Word;
 import verta.wn.IWordNet;
 
+@NoArgsConstructor
 public class SimilarityHyponymWnPos extends SimilarityHyponymWn {
 
 	public SimilarityHyponymWnPos(String multilevel) {
