@@ -2,6 +2,8 @@ package mt;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.util.HashSet;
 
 import mt.core.BaseSimilarity;
@@ -27,21 +29,14 @@ public class SimilaritySynonymDicc extends BaseSimilarity {
 			String buff;
 			while ((buff = in.readLine()) != null) {
 				String fields[] = buff.split("\t");
-				try {
-					dicc.add(fields[0] + JOINWORDS + fields[1]);
-					dicc.add(fields[1] + JOINWORDS + fields[0]);
-				} catch (Exception e) {
-					System.err.println("Error reading dicc file:" + filename);
-					System.err.println("AT LINE:" + buff);
-					e.printStackTrace();
-					System.exit(-1);
+				if (fields.length < 2) {
+					throw new IllegalArgumentException("Error reading dicc file:" + filename + " AT LINE:" + buff);
 				}
-
+				dicc.add(fields[0] + JOINWORDS + fields[1]);
+				dicc.add(fields[1] + JOINWORDS + fields[0]);
 			}
-		} catch (Exception e) {
-			System.err.println("Error opening dicc file:" + filename);
-			e.printStackTrace();
-			System.exit(-1);
+		} catch (IOException e) {
+			throw new UncheckedIOException("Error opening dicc file:" + filename, e);
 		}
 	}
 

@@ -73,8 +73,7 @@ public class WordMetricLoader {
 				if (!buff.trim().startsWith("#")) {
 					String[] line = buff.split("[ \t]+");
 					if (line.length < 4) {
-						log.error("Format ERROR on the metric config file >" + filename + "< AT LINE:" + buff);
-						System.exit(-1);
+						throw new RuntimeException("Format ERROR on the metric config file >" + filename + "< AT LINE:" + buff);
 					}
 					// Similarity sm = null;//TODO Load Class by name line[1];
 					int nPar = 1;
@@ -100,8 +99,7 @@ public class WordMetricLoader {
 			}
 
 		} catch (Exception e) {
-			log.error("Format Error in Metric configuration file", e);
-			System.exit(-1);
+			throw new RuntimeException("Format Error in Metric configuration file >" + filename + "<", e);
 		}
 	}
 }

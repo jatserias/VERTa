@@ -158,10 +158,8 @@ public class MTmetricXMLDumper {
 			}
 			outfile.close();
 		} catch (Exception e) {
-			System.err.println("Error copy XSL file from " + sourceFilename + " to " + outfilename);
-			System.err.println("Check that file and destination folder exists");
-			e.printStackTrace();
-			System.exit(-1);
+			throw new RuntimeException("Error copy XSL file from " + sourceFilename + " to " + outfilename
+					+ ". Check that file and destination folder exists", e);
 		}
 	}
 

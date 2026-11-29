@@ -264,7 +264,8 @@ public class MTsimilarity {
             mt.verta.getCounters().dump();
             log.warn("TOTAL TIME milsec: " + (System.currentTimeMillis() - tStart));
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("VERTa failed", e);
+            System.exit(1);
         }
 
     }
