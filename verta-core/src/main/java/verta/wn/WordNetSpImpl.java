@@ -12,7 +12,8 @@ import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
-import java.util.Vector;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.zip.GZIPInputStream;
 
 /**
@@ -78,7 +79,7 @@ public class WordNetSpImpl implements IWordNet {
     }
 
     public ISynset[] getSynsets(String wordForm, SynsetType pos) {
-        Vector<SPSynset> res = new Vector<>();
+        List<SPSynset> res = new ArrayList<>();
         String rpos = "n";
         if (pos == SynsetType.ADJECTIVE || pos == SynsetType.ADJECTIVE_SATELLITE) {
             rpos = "a";

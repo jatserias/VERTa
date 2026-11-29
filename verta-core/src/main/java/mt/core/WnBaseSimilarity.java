@@ -8,12 +8,13 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import verta.wn.IWordNet;
+import verta.wn.IWordNetAware;
 
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
 @Setter
-public abstract class WnBaseSimilarity extends BaseSimilarity {
+public abstract class WnBaseSimilarity extends BaseSimilarity implements IWordNetAware {
 	@JsonIgnore
 	@Inject
 	public IWordNet wn;

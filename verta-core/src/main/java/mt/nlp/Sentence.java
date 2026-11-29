@@ -3,7 +3,7 @@ package mt.nlp;
 import java.io.PrintStream;
 import java.util.List;
 import java.util.Set;
-import java.util.Vector;
+import java.util.ArrayList;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -12,7 +12,7 @@ import lombok.Setter;
 @Setter
 @Getter
 @NoArgsConstructor
-public class Sentence extends Vector<Word> {
+public class Sentence extends ArrayList<Word> {
 
 	private double sentimentScore;
 	private List<TimeExpressions> timex;

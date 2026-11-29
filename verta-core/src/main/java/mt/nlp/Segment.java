@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.Vector;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -32,7 +31,7 @@ public class Segment {
 
 	public Segment() {
 		timex = new ArrayList<TimeExpressions>();
-		setSentences(new Vector<Sentence>());
+		setSentences(new ArrayList<Sentence>());
 		setNel(new HashSet<String>());
 	}
 
@@ -51,7 +50,7 @@ public class Segment {
 	}
 
 	public static Ngram[] ngram(Segment seg, int ngramSize) {
-		Vector<Ngram> res = new Vector<Ngram>();
+		List<Ngram> res = new ArrayList<Ngram>();
 		for (Sentence s : seg.getSentences())
 			for (Ngram ng : NgramMatch.ngram(s, ngramSize))
 				res.add(ng);

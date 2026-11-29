@@ -15,7 +15,7 @@ class MakeTripleTest {
 		s.add(new Word("2", "eats").setFeature(Triples.ID_NAME, "2").setFeature("DEPHEAD", "_").setFeature("DEPLABEL", "_"));
 		s.add(new Word("3", "fish").setFeature(Triples.ID_NAME, "3").setFeature("DEPHEAD", "2").setFeature("DEPLABEL", "obj"));
 				
-		Triples triples = SentenceSimilarityTripleOverlapping.MakeTriple(s, s.elementAt(0), "DEPHEAD", "DEPLABEL");
+		Triples triples = SentenceSimilarityTripleOverlapping.MakeTriple(s, s.get(0), "DEPHEAD", "DEPLABEL");
 		// @TODO source and target re-reversed
 		Triples expected_triple = new Triples("subj", 2, 1, "eats", "cats");
 		
@@ -32,7 +32,7 @@ class MakeTripleTest {
 		s.add(new Word("2", "eats").setFeature(Triples.ID_NAME, "2").setFeature(HEAD_COLUMN, "_").setFeature(LABEL_COLUMN, "_"));
 		s.add(new Word("3", "fish").setFeature(Triples.ID_NAME, "3").setFeature(HEAD_COLUMN, "2").setFeature(LABEL_COLUMN, "obj"));
 				
-		Triples triples = SentenceSimilarityTripleOverlapping.MakeTriple(s, s.elementAt(0), HEAD_COLUMN, LABEL_COLUMN);
+		Triples triples = SentenceSimilarityTripleOverlapping.MakeTriple(s, s.get(0), HEAD_COLUMN, LABEL_COLUMN);
 		// @TODO source and target re-reversed
 		Triples expected_triple = new Triples("subj", 2, 1, "eats", "cats");
 		

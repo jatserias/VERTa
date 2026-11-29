@@ -2,9 +2,9 @@ package mt.core;
 
 import lombok.extern.slf4j.Slf4j;
 import verta.wn.IWordNet;
+import verta.wn.IWordNetAware;
 
 import java.lang.reflect.Constructor;
-import java.lang.reflect.Method;
 
 @Slf4j
 public class SentenceMetricBuilder {
@@ -35,17 +35,9 @@ public class SentenceMetricBuilder {
             }
             Constructor<?> ct = cl.getConstructor(clist);
             sm = (ISentenceMetric) ct.newInstance(arglist);
-            // try setting up Wordnet (may fail if not needed
-            try {
-                @SuppressWarnings("rawtypes")
-                Class[] paramTypes = new Class[1];
-                paramTypes[0] = IWordNet.class;
-                Method method = sm.getClass().getMethod("Wn", paramTypes);
-                log.info(className + " uses WN:" + wn);
-                method.invoke(sm, wn);
-                log.info("Wn setup for metric " + className);
-            } catch (Throwable throwable) {
-                log.debug("The " + className + " may not need wordnet setup:" + throwable.getLocalizedMessage());
+            if (sm instanceof IWordNetAware wnAware) {
+                wnAware.setWn(wn);
+                log.debug(className + " uses WN:" + wn);
             }
         } catch (Exception e) {
             throw new RuntimeException("Error trying to load SentenceMetric>" + className + "<", e);
