@@ -130,7 +130,7 @@ public class Verta {
 
                         // int id
                         String name = line[2];
-                        IWordNet wn = WordNetFactory.getWordNet(language, "/usr/local/wordnets");
+                        IWordNet wn = WordNetFactory.getWordNet(language);
                         if (classname.compareTo("mt.WordMetric") == 0) {
                             // add wordmetric group
                             wms.add(new WordMetric(name, config, groupWeight, configFilename, getCounters(), wn));
@@ -276,6 +276,6 @@ public class Verta {
 }
 
 public void compile(String language) {
-    this.compile(WordNetFactory.getWordNet(language, "/usr/local/wordnets"));
+    this.compile(WordNetFactory.getWordNet(language));
 }
 }
