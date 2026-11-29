@@ -8,6 +8,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 
 import mt.NgramMatch;
 import mt.SentenceSimilarityCountDeps;
+import mt.SentenceSimilarityDepScore;
 import mt.SentenceSimilarityNERC;
 import mt.SentenceSimilaritySentiment;
 import mt.SentenceSimilarityTripleOverlapping;
@@ -24,9 +25,9 @@ import mt.nlp.Sentence;
 	@Type(value = NgramMatch.class, name = "NgramMatch"),
 	@Type(value = NgramMatchPro.class, name = "NgramMatchPro"),
 	@Type(value = SentenceSimilarityCountDeps.class, name = "SentenceSimilarityCountDeps"),
-	@Type(value = SentenceSimilarityNERC.class, name = "SentenceSimilarityCountDeps"),
-	@Type(value = SentenceSimilaritySentiment.class , name = "SentenceSimilarityDepScore"),
-	@Type(value = SentenceSimilarityCountDeps.class, name = "SentenceSimilarityCountDeps"),
+	@Type(value = SentenceSimilarityNERC.class, name = "SentenceSimilarityNERC"),
+	@Type(value = SentenceSimilaritySentiment.class, name = "SentenceSimilaritySentiment"),
+	@Type(value = SentenceSimilarityDepScore.class, name = "SentenceSimilarityDepScore"),
 	@Type(value = SentenceSimilarityTripleOverlapping.class, name = "SentenceSimilarityTripleOverlapping"),
 })
 

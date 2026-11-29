@@ -43,8 +43,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @Type(value = SimilarityLemma.class, name = "SimilarityLemma"),
   @Type(value = SimilaritySynonymWn.class, name = "SimilaritySynonymWn"),
   @Type(value = SimilaritySynonymWnPos.class, name = "SimilaritySynonymWnPos"),
-  @Type(value = SimilaritySynonymDicc.class, name = "SimilaritySynonymDicc"),
-  @Type(value = SimilarityHyponymWnMFS.class, name= "SimilarityHyponymWnMFS")
+  @Type(value = SimilaritySynonymDicc.class, name = "SimilaritySynonymDicc")
 })
 public interface IFeaturesWordSimilarity {
     /// max value for a similarity function

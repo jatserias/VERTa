@@ -1,5 +1,9 @@
 package mt;
 
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import java.io.PrintStream;
 
 import mt.core.MetricActivationCounter;
@@ -10,6 +14,9 @@ import mt.nlp.Sentence;
 import mt.nlp.Word;
 
 /// SentenceSimilarity to match and count NODEP triples
+@Getter
+@Setter
+@NoArgsConstructor
 public class SentenceSimilarityCountDeps extends SentenceSimilarityBase {
 
 	private static final String DEPFIELD = "DEPLABEL";
