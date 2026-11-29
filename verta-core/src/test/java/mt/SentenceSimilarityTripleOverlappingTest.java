@@ -92,9 +92,7 @@ class SentenceSimilarityTripleOverlappingTest {
 								+ "(O,X,X) : 1.0\n" + "## PARTIAL_NOMOD\n" + "(X,X,O) : 1.0\n" + "## partial NOHEAD\n"
 								+ "#(X,O,X) : 0.7\n")),
 				"DEPHEAD", "DEPLABEL");
-		System.err.println(serializedEx.getTmatch());
 		String jsonDataString = mapper.writeValueAsString(serializedEx);
-		System.err.println(jsonDataString);
 	}
 }
 

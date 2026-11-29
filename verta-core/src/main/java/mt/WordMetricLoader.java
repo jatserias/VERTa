@@ -25,22 +25,15 @@ public class WordMetricLoader {
     		Object[] argList = new Object[line.length - nArgs];
     		if (line.length - nArgs >= 0) System.arraycopy(line, nArgs, argList, 0, line.length - nArgs);
 
-			System.err.println("-----------");
 			// @TODO check which constructor to call
 			Constructor<?> ct = cl.getConstructors()[0];
     		for(Constructor<?>  constructor : cl.getConstructors()) {
-				System.err.println(constructor.getName());
-				System.err.println(constructor.getParameterTypes());
-				System.err.println(constructor.getParameterTypes().length);
-				System.err.println(line.length - nArgs);
 				if(constructor.getParameterTypes().length ==  (line.length - nArgs)) {
 					ct = constructor;
-					System.err.println("Choosing: "+constructor.getParameterTypes().length);
 				}
 			}
-			System.err.println("-----------");
+			log.debug("{}: using constructor with {} args", className, ct.getParameterTypes().length);
     		sm = (IFeaturesWordSimilarity) ct.newInstance(argList);
-			System.err.println("-----------");
     		try {
     			@SuppressWarnings("rawtypes")
     			Class[] paramTypes = new Class[1];

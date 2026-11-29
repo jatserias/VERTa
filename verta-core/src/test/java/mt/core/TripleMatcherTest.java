@@ -138,7 +138,6 @@ public class TripleMatcherTest {
 		matcher.setLabelColumnName("DEPLABEL");
 
 		String jsonDataString = mapper.writeValueAsString(matcher);
-		System.err.println(jsonDataString);
 	}
 
 }

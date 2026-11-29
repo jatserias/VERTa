@@ -16,7 +16,6 @@ public class MetricResultTest {
 		double badDouble = Double.NaN; // obtain double from unit under test
 		assertTrue(Double.isNaN(badDouble), "result should be an invalid value, but isn't");
 		double p = 2 / 0.0;
-		System.err.println(p);
 		assertTrue(Double.isInfinite(p), "result should be an invalid value, but isn't");
 
 		MetricResult m = new MetricResult();

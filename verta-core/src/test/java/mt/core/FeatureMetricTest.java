@@ -23,7 +23,6 @@ public class FeatureMetricTest {
         double weight = 1.0;
         FeatureMetric  serializedEx = new FeatureMetric(featureName, similarityFunction, weight);
         String jsonDataString = mapper.writeValueAsString(serializedEx);
-        System.err.println(jsonDataString );
     }
 
     @Test
@@ -31,7 +30,6 @@ public class FeatureMetricTest {
         final ObjectMapper mapper = new ObjectMapper();
         String kk = "{\"featureNames\":[\"test\"],\"similarityFunction\":{\"type\":\"SimilarityEqual\",\"weight\":1.0},\"weight\":1.0,\"reversed\":false}";
         FeatureMetric  serializedEx = mapper.readValue(kk, FeatureMetric.class);
-        System.err.println(serializedEx);
     }
 
     @Test
@@ -43,7 +41,6 @@ public class FeatureMetricTest {
         double weight = 1.0;
         FeatureMetric  serializedEx = new FeatureMetric(featureName, similarityFunction, weight);
         String jsonDataString = mapper.writeValueAsString(serializedEx);
-        System.err.println(jsonDataString);
    }
 
     @Test

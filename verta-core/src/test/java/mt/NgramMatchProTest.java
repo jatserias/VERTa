@@ -2,6 +2,8 @@ package mt;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.io.OutputStream;
+import java.io.PrintStream;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
@@ -19,6 +21,8 @@ import mt.nlp.Word;
 import mt.nlp.Ngram;
 
 class NgramMatchProTest {
+
+	private static final PrintStream NO_TRACE = new PrintStream(OutputStream.nullOutputStream());
 
 	@Test 
 	void test_aligned_ngram_with_offset() {
@@ -76,7 +80,7 @@ class NgramMatchProTest {
 		
 		final ISentenceAlignment dist = new DistanceMatrix(t_dist);
 		
-		assertEquals(2.0, NgramMatch.compareNgrams(2, s1, s2, dist, System.err), 0.0000001, "ngrams mid extra word");
+		assertEquals(2.0, NgramMatch.compareNgrams(2, s1, s2, dist, NO_TRACE), 0.0000001, "ngrams mid extra word");
 	}
 	
 	@Test
@@ -102,7 +106,7 @@ class NgramMatchProTest {
 							};
 		final ISentenceAlignment dist = new DistanceMatrix(t_dist);
 		
-		SimilarityResult result = matcher.similarity(s1, s2, dist, System.err);
+		SimilarityResult result = matcher.similarity(s1, s2, dist, NO_TRACE);
 		assertEquals(0.166666666666, result.getPrec(), 0.0000001, "size 4, 1 ngram-2, 4 ngram-1");
 		assertEquals(0.125, result.getRec(), 0.0000001, "size 5, 1 ngram-2, 4 ngram-1");
 	}
@@ -133,7 +137,7 @@ class NgramMatchProTest {
 							};
 		final ISentenceAlignment dist = new DistanceMatrix(t_dist);
 
-		SimilarityResult result = matcher.similarity(s1, s2, dist, System.err);
+		SimilarityResult result = matcher.similarity(s1, s2, dist, NO_TRACE);
 		assertEquals(2.0 / 3.0, result.getPrec(), 0.0000001, "2 / 3 ngrams");
 		assertEquals(2.0 / 5.0, result.getRec(), 0.0000001, " 2 / 5 ngrams");
 	}

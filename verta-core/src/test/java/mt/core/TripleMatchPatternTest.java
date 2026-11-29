@@ -17,10 +17,7 @@ public class TripleMatchPatternTest {
 		p.put("down", new LabelSet("1.0 down pp"));
 		// (Lamod-Lprep_of,X,X)
 
-		System.err.println("TESTing");
-		System.err.println(p);
 
-		System.err.println("starting ...");
 		/// L-L test
 		TripleMatchPattern r = TripleMatchPatternLoader.readPattern("(Lagent-Lnsubj,X,X) : 1.0", p);
 		Triples x = new Triples("agent", 1, 2);
@@ -33,7 +30,6 @@ public class TripleMatchPatternTest {
 
 		/// test L-L with _%
 		r = TripleMatchPatternLoader.readPattern("(Lagent-Lnsubj_%,X,X) : 1.0", p);
-		System.err.println(r);
 		Triples y2 = new Triples("nsubj_by", 1, 2);
 		assertEquals(true, r.match(x, y2, false, true, true), "Match Lagent-Lnsubj_%,X,X\n");
 
@@ -52,14 +48,12 @@ public class TripleMatchPatternTest {
 		r = TripleMatchPatternLoader.readPattern("(X,X,O) : 1.0", p);
 		x = new Triples("pmod", 1, 2);
 		y = new Triples("pmod", 1, 3);
-		r.dump(System.err);
 		assertEquals(true, r.match(x, y, true, true, false), "Match (X,X,O) pmod\n");
 
 		// Test S-S match
 		r = TripleMatchPatternLoader.readPattern("(Stop-Sdown,X,O) : 1.0", p);
 		x = new Triples("agent", 1, 2);
 		y = new Triples("pp", 1, 3);
-		r.dump(System.err);
 		assertEquals(false, r.match(x, y, true, true, false), "Match S-S\n");
 		x = new Triples("patient", 1, 2);
 		assertEquals(true, r.match(x, y, true, true, false), "Match S-S\n");

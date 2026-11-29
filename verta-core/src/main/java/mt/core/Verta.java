@@ -268,7 +268,7 @@ public class Verta {
                  try { 
                  mmkk.getSimilarityFunction().getClass().getMethod("setWn", IWordNet.class).invoke(mmkk.getSimilarityFunction(), wordnet);
                  } catch(Exception e) {
-                  System.err.println(e);
+                  log.debug("{} has no WordNet to set: {}", mmkk.getSimilarityFunction().getClass().getName(), e.toString());
                  }
              }
          }

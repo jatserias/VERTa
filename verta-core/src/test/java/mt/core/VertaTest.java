@@ -1,14 +1,17 @@
 package mt.core;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.when;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.StringReader;
+import java.nio.file.Path;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.mockito.Mockito;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -294,38 +297,27 @@ class VertaTest {
 	}
 
 	@Test
-	public void testDemoSerilization()  {
-		try {
-			YAMLFactory f = new YAMLFactory();
+	public void testDemoSerilization(@TempDir Path dir) throws IOException {
+		YAMLFactory f = new YAMLFactory();
 		f.disable(YAMLGenerator.Feature.USE_NATIVE_TYPE_ID);
 		final ObjectMapper mapper = new ObjectMapper(f);
 		// /conf/triplesmatch_spa_adeq.conf
 		Verta verta = new Verta("es", "jar:conf/jabmetric_spa_adeq_new.conf", new BufferedReader(
 					new InputStreamReader(this.getClass().getResourceAsStream("/conf/jabmetric_spa_adeq_new.conf"))));
-					// TODO fix path
-			mapper.writeValue(new File("/home/batalla/verta_demo.yaml"), verta);
-		} catch (StreamWriteException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		} catch (DatabindException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		System.err.println("Done");
+		File out = dir.resolve("verta_demo.yaml").toFile();
+		mapper.writeValue(out, verta);
+		assertTrue(out.length() > 0);
 	}
 
 	@Test
-	public void testDemoSerilizationJson() throws StreamWriteException, DatabindException, IOException  {
+	public void testDemoSerilizationJson(@TempDir Path dir) throws StreamWriteException, DatabindException, IOException  {
 		final ObjectMapper mapper = new ObjectMapper();
 		// /conf/triplesmatch_spa_adeq.conf
 		Verta verta = new Verta("es", "jar:conf/jabmetric_spa_adeq_new.conf", new BufferedReader(
 					new InputStreamReader(this.getClass().getResourceAsStream("/conf/jabmetric_spa_adeq_new.conf"))));
-					// TODO fix path
-			mapper.writeValue(new File("/home/batalla/verta_demo.json"), verta);
-		System.err.println("Done");
+		File out = dir.resolve("verta_demo.json").toFile();
+		mapper.writeValue(out, verta);
+		assertTrue(out.length() > 0);
 	}
 
 	@Test
@@ -367,7 +359,6 @@ class VertaTest {
 						new StringReader("GROUP\tLEX\t1\t10\tmt.WordMetric\n" + "1\tWORD\t100\tmt.SimilarityEqual\n"))
 			);
 		String jsonDataString = mapper.writeValueAsString(serializedEx);
-		System.err.println(jsonDataString);
 	}
 
 	@Test
@@ -393,7 +384,6 @@ sm: []
 		final ObjectMapper mapper = new ObjectMapper(f);
 
 		Verta serializedEx = mapper.readValue(yamlEx, Verta.class);
-		System.err.println(serializedEx);
 	}
 
 }

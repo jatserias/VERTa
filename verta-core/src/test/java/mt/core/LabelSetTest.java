@@ -23,7 +23,6 @@ public class LabelSetTest {
 
         LabelSet labelset = new LabelSet.LabelSetBuilder().id("testa").labels(Set.of("1", "2")).build();
         String jsonDataString = mapper.writeValueAsString(labelset);
-        System.err.println(jsonDataString);
     }
 
     @Test
