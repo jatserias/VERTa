@@ -1,5 +1,7 @@
 package mt.core;
 
+import lombok.NoArgsConstructor;
+
 import java.io.PrintStream;
 
 import mt.MTsimilarity;
@@ -7,6 +9,7 @@ import mt.NgramMatch;
 import mt.nlp.Sentence;
 
 /// A different Ngram normalization
+@NoArgsConstructor
 public class NgramMatchPro extends NgramMatch {
 
 	public NgramMatchPro(MetricActivationCounter counters, String maxsize) {

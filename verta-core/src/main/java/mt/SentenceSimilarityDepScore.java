@@ -1,5 +1,7 @@
 package mt;
 
+import lombok.NoArgsConstructor;
+
 import java.io.PrintStream;
 
 import mt.core.MetricActivationCounter;
@@ -8,6 +10,7 @@ import mt.core.SentenceSimilarityBase;
 import mt.core.SimilarityResult;
 import mt.nlp.Sentence;
 
+@NoArgsConstructor
 public class SentenceSimilarityDepScore extends SentenceSimilarityBase {
 
 	public SentenceSimilarityDepScore(MetricActivationCounter counters) {

@@ -1,5 +1,7 @@
 package mt;
 
+import lombok.NoArgsConstructor;
+
 import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -13,6 +15,7 @@ import mt.nlp.Sentence;
 import mt.nlp.Word;
 
 ///  A sentence Similarity function for NERC
+@NoArgsConstructor
 public class SentenceSimilarityNERC extends SentenceSimilarityBase {
 
 	public SentenceSimilarityNERC(MetricActivationCounter counters) {
