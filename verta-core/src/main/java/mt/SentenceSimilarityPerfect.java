@@ -1,5 +1,7 @@
 package mt;
 
+import lombok.NoArgsConstructor;
+
 import java.io.PrintStream;
 
 import mt.core.MetricActivationCounter;
@@ -11,6 +13,7 @@ import mt.nlp.Sentence;
 /**
  * Always return perfect result
  */
+@NoArgsConstructor
 public class SentenceSimilarityPerfect extends SentenceSimilarityBase {
 
 	public SentenceSimilarityPerfect(MetricActivationCounter counters) {

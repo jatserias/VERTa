@@ -1,5 +1,10 @@
 package mt;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+import lombok.Getter;
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
@@ -18,7 +23,13 @@ public class SimilarityConfusionMatrix extends BaseSimilarity {
 	HashMap<String, Double> confusionMatrix;
 	double maxWeight = 0;
 
-	public SimilarityConfusionMatrix(String filename) {
+	/// source file, serialized instead of the loaded data and reloaded on deserialization
+	@Getter
+	private String filename;
+
+	@JsonCreator
+	public SimilarityConfusionMatrix(@JsonProperty("filename") String filename) {
+		this.filename = filename;
 		defaultValue = 0;
 		confusionMatrix = new HashMap<>();
 

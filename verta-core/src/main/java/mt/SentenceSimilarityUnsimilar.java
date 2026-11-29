@@ -1,5 +1,7 @@
 package mt;
 
+import lombok.NoArgsConstructor;
+
 import java.io.PrintStream;
 
 import mt.core.MetricActivationCounter;
@@ -11,6 +13,7 @@ import mt.nlp.Sentence;
 /**
  * Always return the worst similirity
  */
+@NoArgsConstructor
 public class SentenceSimilarityUnsimilar extends SentenceSimilarityBase {
 
 	SentenceSimilarityUnsimilar(MetricActivationCounter counters) {

@@ -1,11 +1,14 @@
 package mt;
 
+import lombok.NoArgsConstructor;
+
 import edu.smu.tspell.wordnet.SynsetType;
 import mt.core.IFeaturesWordSimilarity;
 import mt.nlp.Word;
 import verta.wn.IWordNet;
 
 /// A class to apply wn hypernym similarity but taking into account PoS
+@NoArgsConstructor
 public class SimilarityHypernymWnPos extends SimilarityHypernymWn {
 	// this should be parametrized
 	static final int FT_POS = 1;

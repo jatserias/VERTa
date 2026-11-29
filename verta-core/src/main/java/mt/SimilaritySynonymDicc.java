@@ -1,5 +1,10 @@
 package mt;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+import lombok.Getter;
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
@@ -20,7 +25,13 @@ public class SimilaritySynonymDicc extends BaseSimilarity {
 	HashSet<String> dicc;
 	static char JOINWORDS = '#';
 
-	public SimilaritySynonymDicc(String filename) {
+	/// source file, serialized instead of the loaded data and reloaded on deserialization
+	@Getter
+	private String filename;
+
+	@JsonCreator
+	public SimilaritySynonymDicc(@JsonProperty("filename") String filename) {
+		this.filename = filename;
 
 		dicc = new HashSet<String>();
 

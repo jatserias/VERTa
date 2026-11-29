@@ -1,9 +1,12 @@
 package mt;
 
+import lombok.NoArgsConstructor;
+
 import edu.smu.tspell.wordnet.SynsetType;
 import mt.nlp.Word;
 import verta.wn.IWordNet;
 
+@NoArgsConstructor
 public class SimilarityHyponymWn extends SimilarityHypernymWn {
 
 	public SimilarityHyponymWn(String multilevel) {

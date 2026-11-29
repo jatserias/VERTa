@@ -16,9 +16,12 @@ import com.fasterxml.jackson.dataformat.yaml.YAMLGenerator;
 import mt.NgramMatch;
 import mt.SentenceSimilarityCountDeps;
 import mt.SentenceSimilarityDepScore;
+import mt.SentenceSimilarityNEL;
 import mt.SentenceSimilarityNERC;
+import mt.SentenceSimilarityPerfect;
 import mt.SentenceSimilaritySentiment;
 import mt.SentenceSimilarityTripleOverlapping;
+import mt.SentenceSimilarityUnsimilar;
 
 /**
  * every registered ISentenceMetric subtype is written with its own class name
@@ -35,7 +38,10 @@ public class SentenceMetricSubtypesTest {
                 new SentenceSimilarityNERC(null),
                 new SentenceSimilaritySentiment(null),
                 new SentenceSimilarityDepScore(null),
-                new SentenceSimilarityTripleOverlapping());
+                new SentenceSimilarityTripleOverlapping(),
+                new SentenceSimilarityNEL(null),
+                new SentenceSimilarityPerfect(null),
+                new SentenceSimilarityUnsimilar());
     }
 
     @ParameterizedTest
